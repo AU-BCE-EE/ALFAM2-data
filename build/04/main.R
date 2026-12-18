@@ -39,6 +39,8 @@ alllogs <- FALSE
 source('packages.R')
 # Read in functions
 source('functions.R')
+# Delete previous output data files to ensure an error in build is noticed
+source('rm_old.R')
 
 # Make database files
 # NAs by coercion issue. . .
