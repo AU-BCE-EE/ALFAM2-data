@@ -68,7 +68,7 @@ for (i in 1:ncol(pdat.comb)) {
 ## Class: character 
 ## Length: 3268 
 ## Missing values: 0 
-## Unique values: 3.10 
+## Unique values: 3.11 
 ## 
 ##  sub.period 
 ## Class: numeric 

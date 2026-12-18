@@ -8,7 +8,7 @@
 > fixEncoding(pdat.old, "../../data-output/03/ALFAM2_plot.csv.gz")
 
 > print(Sys.time())
-[1] "2026-11-17 07:13:58 EST"
+[1] "2026-12-18 13:47:33 EST"
 
 > ddir <- list.dirs("../../data-submitted/04", recursive = FALSE)
 
@@ -202,6 +202,29 @@ Done! Read 1  directories
 
 > stopifnot(nrow(pdat.comb) == n0)
 
+> cat("\nChecking for pmid or other ID changes.\n")
+
+Checking for pmid or other ID changes.
+
+> check.cols <- c("file", "inst", "eid", "row.in.file.plot", 
++     "plot", "treat", "app.start")
+
+> pdat.check <- merge(pdatrelease[, c("pid", "pmid", 
++     check.cols), with = FALSE], pdat.comb[, c("pid", "pmid", 
++     check.cols), with = FALSE] .... [TRUNCATED] 
+
+> if (anyNA(pdat.check$file.new)) {
++     print(pdat.check[is.na(file.new), .(pmid, pid, eid.old, file.old)])
++     stop("Some pmid/pid combinations f ..." ... [TRUNCATED] 
+
+> for (i in check.cols) {
++     old <- blank2na(as.character(pdat.check[[paste0(i, ".old")]]))
++     new <- blank2na(as.character(pdat.check[[paste0(i .... [TRUNCATED] 
+
+> cat("\nNo pmid or related problems found.\n")
+
+No pmid or related problems found.
+
 > for (i in unique(pdat$file)) {
 +     fn <- strsplit(i, "/")
 +     fn <- fn[[1]][length(fn[[1]])]
@@ -297,10 +320,10 @@ Checking versions
 
 > print(vdat, row.names = FALSE)
                 Where Version
- main.R (new version)    3.10
+ main.R (new version)    3.11
           Release tag     3.9
               Release     3.9
-          Main branch     3.9
+          Main branch    3.10
            Dev branch     3.0
 
 > if (version %in% c(oldrelease, vr, vlm, vld)) {
