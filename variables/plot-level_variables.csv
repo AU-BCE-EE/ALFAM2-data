@@ -1,8 +1,8 @@
 Name,Description,Type,Units,Notes
 inst,Unique institute identification code,integer,,"100 < inst < 200 is used for original ALFAM data, 200 < inst < 300 for new institutions in submission period 3, etc."
-eid,Unique experiment identification code,integer,,
-pid,Unique plot identification code,integer,,
-pmid,Unique plot-measurement technique identification code,integer,,
+eid,Unique experiment identification code,integer,,"Stable since v2.77. Between v2.56 and v2.77 values changed for 259 WUR plots: 594-686 in v2.56 became 621-713 (add 27). The old values now refer to other experiments."
+pid,Unique plot identification code,integer,,"Stable since v2.77. Between v2.56 and v2.77 values changed for 259 WUR plots: 3114-3372 in v2.56 became 3462-3720 (add 348). The old values now refer to other plots."
+pmid,Unique plot-measurement technique identification code,integer,,"Stable since v2.77. Between v2.56 and v2.77 values changed for 259 WUR plots: 3118-3376 in v2.56 became 3466-3724 (add 348). The old values now refer to other plots."
 sub.period,Submission period identification code,integer,,"1 for original ALFAM data, 2 for original ALFAM2 work, 3 for later submissions"
 corr.period,Correct period identification code,integer,,"Gives submission period during which data were revised, if at all"
 proj,Project code,character,,Unique within institute only
