@@ -13,7 +13,7 @@ rm(list = ls())
 
 # Set submission period number and new database version
 sub.period <- 4
-version <- '3.10'
+version <- '3.11'
 
 # GitHub release for pulling pmid and checking version numbers
 # pmid and other keys will be taken from this version for any observations that are already present
@@ -58,6 +58,7 @@ sink('../../logs/04/make_database_log.txt', split = TRUE)
   source('check_final.R', echo = TRUE)
   source('check_vars.R', echo = TRUE)
   source('check_version.R', echo = TRUE)
+  source('check_pmid.R', echo = TRUE)
   source('export.R', echo = TRUE)
   source('contribs.R', echo = TRUE)
 sink()
